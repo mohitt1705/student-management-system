@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>create-class</title>
+  </head>
+  <body>
+    {% extends 'admin_base.html' %} {% load static %} {% block content %}
+
+    <div class="container">
+      <h2 class="mb-4">
+        <i class="fas fa-edit"></i>Edit Subject
+      </h2>
+
+      {% if messages %} {% for m in messages %}
+      <div
+        class="alert alert-{% if m.tags == 'error'%}danger{% else %}{{m.tags}}{% endif %} alert-dismissible fade show"
+        role="alert">
+        {{m}}
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="alert"
+        ></button>
+      </div>
+      {% endfor %} {% endif %}
+      <form method="post">
+        {% csrf_token%}
+        <div class="mb-3">
+          <label for="subjectname" class="form-label">Subject Name</label>
+          <input
+            type="text"
+            name="subjectname"
+            id="subjectname"
+            placeholder="Enter Subject Name"
+            class="form-control"
+            value="{{subject_obj.subject_name}}"
+            required
+          />
+          <small class="text-muted"></small>
+        </div>
+
+        <div class="mb-3">
+          <label for="subjectcode" class="form-label"
+            >Subject CODE</label
+          >
+          <input
+            type="text"
+            name="subjectcode"
+            id="subjectcode"
+            placeholder="Enter Subject CODE"
+            class="form-control"
+            value="{{subject_obj.subject_code}}"
+            required
+          />
+          <small class="text-muted"></small>
+        </div>
+
+        
+        <button type="submit" value="Create Class" class="btn btn-success">
+          <i class="fas fa-check-circle me-1"></i>Submit
+        </button>
+      </form>
+    </div>
+    {% endblock%}
+  </body>
+</html>

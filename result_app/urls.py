@@ -1,0 +1,30 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.index, name='home'),
+    path('admin-login/', views.admin_login, name='admin-login'),
+    path('admin-dashboard/', views.admin_dashboard, name='admin-dashboard'),
+    path('create-class/', views.create_class, name='create-class'),
+    path('admin-logout/', views.admin_logout,name='admin-logout'),
+    path('manage-classes/', views.manage_classes,name='manage-classes'),
+    path('edit-class/<int:class_id>/', views.edit_class,name='edit-class'),
+    path('create-subject/', views.create_subject, name='create-subject'),
+    path('manage-subject/', views.manage_subject, name='manage-subject'),
+    path('edit-subject/<int:subject_id>/', views.edit_subject,name='edit-subject'),
+    path('add-subject-combination/', views.add_subject_combination, name='add-subject-combination'),
+    path('manage-subject-combination/', views.manage_subject_combination, name='manage-subject-combination'),
+    path('create-student/', views.create_student, name='create-student'),
+    path('manage-students/', views.manage_students, name='manage-students'),
+    path('edit-students/<int:students_id>/', views.edit_students,name='edit-students'),
+    path('add-notice/', views.add_notice, name='add-notice'),
+    path('manage-notice/', views.manage_notice, name='manage-notice'),
+    path('add-result/', views.add_result,name='add-result'),
+    path('get-students-subjects/', views.get_students_subjects, name='get-students-subjects'),
+    path('manage-result/', views.manage_result, name='manage-result'),
+    path('edit-result/<int:stid>/', views.edit_result,name='edit-result'),
+    path('change-password/',views.change_password, name='change-password'),
+    path('search-result/',views.search_result, name='search-result'),
+    path('check-result/',views.check_result, name='check-result'),
+    path('notice-detail/<int:notice_id>/',views.notice_detail, name='notice-detail'),
+    ]
